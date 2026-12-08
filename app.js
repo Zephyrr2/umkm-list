@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const data = typeof UMKM !== "undefined" && Array.isArray(UMKM) ? UMKM : [];
+  const data = typeof UMKN !== "undefined" && Array.isArray(UMKN) ? UMKN : [];
 
   const listEl = document.getElementById("list");
   const countEl = document.getElementById("count");
@@ -40,7 +40,7 @@
       return cocokKategori && hay.indexOf(q) !== -1;
     });
 
-    countEl.textContent = hasil.length ? hasil.length + " UMKM ditemukan" : "";
+    countEl.textContent = hasil.length ? hasil.length + " UMKN ditemukan" : "";
     emptyEl.hidden = hasil.length > 0;
 
     listEl.innerHTML = hasil
@@ -109,7 +109,7 @@
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size, size);
-    ctx.fillStyle = "#111111";
+    ctx.fillStyle = "#0b2545";
     for (let r = 0; r < count; r++) {
       for (let c = 0; c < count; c++) {
         if (source.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
@@ -151,7 +151,7 @@
     if (!qr) return;
     const a = document.createElement("a");
     a.href = drawCanvas(qr).toDataURL("image/png");
-    a.download = "qr-daftar-umkm.png";
+    a.download = "qr-daftar-umkn.png";
     a.click();
   });
 
@@ -164,7 +164,7 @@
     const blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "qr-daftar-umkm.svg";
+    a.download = "qr-daftar-umkn.svg";
     a.click();
     setTimeout(function () {
       URL.revokeObjectURL(a.href);

@@ -1,14 +1,14 @@
 // ============================================================
-// DATA UMKM — edit file ini untuk menambah/mengubah data
+// DATA UMKN PANDEYAN — edit file ini untuk menambah/mengubah data
 // Format per entri:
-//   nama     : nama UMKM
+//   nama     : nama UMKN
 //   kategori : kategori (contoh: Makanan, Fashion, Jasa, Kerajinan)
 //   alamat   : alamat lengkap
 //   lat, lng : koordinat Google Maps (ambil dari link share Maps)
 //   maps     : link Google Maps (link share maps.app.goo.gl atau URL /maps/place/... — hindari place_id:)
 // ============================================================
 
-const UMKM = [
+const UMKN = [
   {
     nama: "Mie Ayam Tanpa Nama",
     kategori: "Makanan",
@@ -19,7 +19,7 @@ const UMKM = [
   },
   // Contoh entri kedua — tinggal salin blok di atas, hapus tanda //:
   // {
-  //   nama: "Nama UMKM",
+  //   nama: "Nama UMKN",
   //   kategori: "Jasa",
   //   alamat: "Alamat lengkap",
   //   lat: -7.0000000,
