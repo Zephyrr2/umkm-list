@@ -7,9 +7,6 @@
   const countEl = document.getElementById("count");
   const emptyEl = document.getElementById("empty");
   const searchEl = document.getElementById("search");
-  const filtersEl = document.getElementById("filters");
-
-  let activeCategory = "Semua";
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
@@ -17,27 +14,11 @@
     });
   }
 
-  function renderChips() {
-    const categories = ["Semua"];
-    data.forEach(function (u) {
-      if (u.kategori && categories.indexOf(u.kategori) === -1) categories.push(u.kategori);
-    });
-    filtersEl.innerHTML = categories
-      .map(function (k) {
-        const active = k === activeCategory ? " chip-active" : "";
-        return (
-          '<button type="button" class="chip' + active + '" data-kategori="' + esc(k) + '">' + esc(k) + "</button>"
-        );
-      })
-      .join("");
-  }
-
   function render() {
     const q = searchEl.value.trim().toLowerCase();
     const hasil = data.filter(function (u) {
-      const cocokKategori = activeCategory === "Semua" || u.kategori === activeCategory;
-      const hay = (u.nama + " " + u.alamat + " " + u.kategori).toLowerCase();
-      return cocokKategori && hay.indexOf(q) !== -1;
+      const hay = (u.nama + " " + u.alamat).toLowerCase();
+      return hay.indexOf(q) !== -1;
     });
 
     countEl.textContent = hasil.length ? hasil.length + " UMKN ditemukan" : "";
@@ -48,7 +29,6 @@
         return (
           '<article class="card" role="link" tabindex="0" data-url="' + esc(u.maps) + '" aria-label="Buka ' + esc(u.nama) + ' di Google Maps">' +
           '<div class="card-top">' +
-          '<span class="badge">' + esc(u.kategori) + "</span>" +
           "<h3>" + esc(u.nama) + "</h3>" +
           '<p class="addr">' + esc(u.alamat) + "</p>" +
           "</div>" +
@@ -64,16 +44,6 @@
   }
 
   searchEl.addEventListener("input", render);
-
-  filtersEl.addEventListener("click", function (e) {
-    const chip = e.target.closest(".chip");
-    if (!chip) return;
-    activeCategory = chip.dataset.kategori;
-    filtersEl.querySelectorAll(".chip").forEach(function (c) {
-      c.classList.toggle("chip-active", c === chip);
-    });
-    render();
-  });
 
   listEl.addEventListener("click", function (e) {
     const card = e.target.closest(".card");
@@ -171,7 +141,6 @@
     }, 1000);
   });
 
-  renderChips();
   render();
   renderQR();
 })();
