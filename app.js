@@ -32,7 +32,6 @@
           "<h3>" + esc(u.nama) + "</h3>" +
           '<p class="addr">' + esc(u.alamat) + "</p>" +
           "</div>" +
-          '<div class="card-foot"><span>Buka di Google Maps</span><span class="arrow" aria-hidden="true">&rarr;</span></div>' +
           "</article>"
         );
       })
